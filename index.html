@@ -1,382 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yasser Hassan Portfolio</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            background-color: #0a0a0a;
-            color: white;
-        }
-
-        nav {
-            background-color: rgba(51, 51, 51, 0.9);
-            padding: 1rem 2rem;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            text-align: center;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-right: 2rem;
-            font-size: 1.1rem;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: #00ffcc;
-        }
-
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            background-color: #0a0a0a;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(45deg, #1a1a1a 0%, #333 100%);
-            opacity: 0.7;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 1;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 4.5rem;
-            margin-bottom: 1rem;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .subtitle {
-            font-size: 1.5rem;
-            color: #cccccc;
-            margin-bottom: 2rem;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .hero-links {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-bottom: 3rem;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .btn {
-            padding: 0.8rem 1.5rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .primary-btn {
-            background-color: #00ffcc;
-            color: #000;
-        }
-
-        .secondary-btn {
-            background-color: #333;
-            color: white;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0, 255, 204, 0.2);
-        }
-
-        .quick-links {
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 0 2rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .card {
-            background-color: #1a1a1a;
-            padding: 2rem;
-            border-radius: 10px;
-            transition: all 0.3s ease;
-            border: 1px solid #333;
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: #00ffcc;
-            box-shadow: 0 4px 20px rgba(0, 255, 204, 0.1);
-        }
-
-        .card i {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: #00ffcc;
-        }
-
-        .card h2 {
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-            color: #fff;
-        }
-
-        .card p {
-            color: #cccccc;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-        }
-
-        .card-link {
-            color: #00ffcc;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 500;
-            transition: gap 0.3s ease;
-        }
-
-        .card-link:hover {
-            gap: 1rem;
-        }
-
-        .skills {
-            background-color: #1a1a1a;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .skills h2 {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            color: #fff;
-        }
-
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .skill-tag {
-            background-color: #333;
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .skill-tag:hover {
-            transform: translateY(-2px);
-            border-color: #00ffcc;
-            box-shadow: 0 4px 15px rgba(0, 255, 204, 0.1);
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-            color: #00ffcc;
-            font-size: 2rem;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-20px); }
-            60% { transform: translateY(-10px); }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 3rem;
-            }
-            
-            .subtitle {
-                font-size: 1.2rem;
-            }
-            
-            .hero-links {
-                flex-direction: column;
-            }
-            
-            .card {
-                text-align: center;
-            }
-            
-            .card-link {
-                justify-content: center;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav a {
-                margin-right: 1rem;
-                font-size: 0.9rem;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .skills h2 {
-                font-size: 2rem;
-            }
-
-            .skill-tag {
-                font-size: 0.9rem;
-                padding: 0.6rem 1.2rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasser Hassan</title>
+<meta name="claude:search" content="Personal website of Yasser Hassan, who works in product at Tilt and co-founded Rondo. It is a quiet page of black serif text on white with a photo and real screenshots of the football apps Score It and Kam Kam. Several engineering projects run on the page: a balancing rover that follows the cursor, a small C compiler feeding a RISC-V pipeline, a robot arm that copies what you draw and a playable synthesiser.">
+<meta name="description" content="Yasser Hassan works in product at Tilt, the trading card app, and co-founded Rondo, which makes the football apps Score It and Kam Kam.">
+<meta property="og:title" content="Yasser Hassan">
+<meta property="og:description" content="Product at Tilt. Co-founder of Rondo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yasserhassan03.github.io/">
+<meta property="og:image" content="https://yasserhassan03.github.io/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+// Things fade in as they arrive, but only if the script that does it turns up.
+document.documentElement.classList.add("js");
+window.late = setTimeout(function () { document.documentElement.classList.remove("js"); }, 4000);
+</script>
 </head>
 <body>
-    <nav>
-        <a href="./index.html">Home</a>
-        <a href="./about.html">About</a>
-        <a href="./jobs.html">Professional Experience</a>
-        <a href="./projects.html">Projects</a>
-    </nav>
+<a class="skip" href="#work">Skip to the content</a>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1 class="fade-in">Yasser Hassan</h1>
-            <p class="subtitle fade-in">Electronic & Information Engineering Student at Imperial College London</p>
-            <div class="hero-links fade-in">
-                <a href="./about.html" class="btn primary-btn">
-                    <i class="fas fa-user"></i>
-                    About Me
-                </a>
-                <a href="https://github.com/YasserHassan03" target="_blank" class="btn secondary-btn">
-                    <i class="fab fa-github"></i>
-                    GitHub
-                </a>
-            </div>
+<header class="top wrap">
+  <h1><a href="#top">Yasser Hassan</a></h1>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#built">Projects</a>
+    <a href="#been">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hello wrap">
+  <p class="lede" data-rise>I’m Yasser. I work in product at <a href="#work">Tilt</a> and I co‑founded <a href="#rondo">Rondo</a>, where we make football apps. I trained as an engineer, and some of what I built <a href="#built">is running on this page</a>.</p>
+  <figure class="me" data-rise style="--d:.12s">
+    <img src="assets/yasser.webp" alt="Yasser smiling in a blue jacket, with a castle on a hill behind him" width="880" height="1100">
+  </figure>
+  <p class="aside" data-rise style="--d:.2s">Before any of that I swam internationally. I’ve retired, but not before coaching Imperial’s team to a national final.</p>
+</section>
+
+<div class="ground" data-rise style="--d:.3s">
+  <canvas id="rover" role="img" aria-label="A small two-wheeled robot balancing on a line"></canvas>
+  <p class="note wrap">This is a model of a rover I built at university. Nothing is holding it up: it balances itself. It goes where you point, and you can knock it over.</p>
+</div>
+
+<section class="work wrap" id="work">
+  <h2 data-rise>What I’m working on</h2>
+
+  <article class="job" data-rise>
+    <header>
+      <h3>Tilt</h3>
+      <p class="meta">Product, 2026 to now</p>
+    </header>
+    <div class="prose">
+      <p>Tilt is an app for buying and selling trading cards. I joined to help its sellers, then asked to fix what was breaking, so now I work in product.</p>
+      <p>The first big thing I’ve led is Scanner. Point your camera at a Pokémon card and it gives you the market price, then tracks what the card is worth as the market moves.</p>
+      <p class="links"><a href="https://tilt.app">tilt.app</a></p>
+    </div>
+  </article>
+
+  <article class="job" id="rondo" data-rise>
+    <header>
+      <h3>Rondo</h3>
+      <p class="meta">Co-founder, 2025 to now</p>
+    </header>
+    <div class="prose">
+      <p>Rondo makes football apps. There are two so far, both live on iPhone and Android, and I build them from the database up.</p>
+    </div>
+  </article>
+
+  <article class="app" data-rise>
+    <div class="prose">
+      <h3>Score It</h3>
+      <p>A goal goes in. The table moves. Score It is live scores for women’s football in Egypt: line-ups, subs and the Golden Boot race, minute by minute, in English and Arabic. It’s in its second season.</p>
+      <p class="links"><a href="https://apps.apple.com/app/id6755428650">App Store</a><a href="https://play.google.com/store/apps/details?id=com.scoreit.app">Google Play</a></p>
+    </div>
+    <figure class="trio" aria-label="Three phones showing Score It">
+      <div class="stage">
+        <div class="fan">
+          <div class="phone" role="button" data-at="-1" data-says="A finished match">
+            <i class="back"></i><i class="edge l"></i><i class="edge r"></i>
+            <span class="front"><img src="assets/scoreit-match.webp" alt="" loading="lazy" width="660" height="1435"></span>
+          </div>
+          <div class="phone" role="button" data-at="0" data-says="The league table">
+            <i class="back"></i><i class="edge l"></i><i class="edge r"></i>
+            <span class="front"><img src="assets/scoreit-table.webp" alt="" loading="lazy" width="660" height="1435"></span>
+          </div>
+          <div class="phone" role="button" data-at="1" data-says="A club page">
+            <i class="back"></i><i class="edge l"></i><i class="edge r"></i>
+            <span class="front"><img src="assets/scoreit-club.webp" alt="" loading="lazy" width="660" height="1435"></span>
+          </div>
         </div>
-        <div class="scroll-indicator">
-            <i class="fas fa-chevron-down"></i>
+      </div>
+      <p class="says" aria-live="polite"></p>
+    </figure>
+  </article>
+
+  <article class="app" data-rise>
+    <div class="prose">
+      <h3>Kam Kam</h3>
+      <p>Your mates’ tournament, run like a proper one. Add the teams and Kam Kam makes the fixtures, keeps the table and sorts out the knockouts. Everyone else just follows along on their phone.</p>
+      <p class="links"><a href="https://apps.apple.com/app/id6757979896">App Store</a><a href="https://play.google.com/store/apps/details?id=com.rondohub.rondo_hub">Google Play</a></p>
+    </div>
+    <figure class="trio" aria-label="Three phones showing Kam Kam">
+      <div class="stage">
+        <div class="fan">
+          <div class="phone" role="button" data-at="-1" data-says="The group tables">
+            <i class="back"></i><i class="edge l"></i><i class="edge r"></i>
+            <span class="front"><img src="assets/kamkam-standings.webp" alt="" loading="lazy" width="660" height="1435"></span>
+          </div>
+          <div class="phone" role="button" data-at="0" data-says="A tournament">
+            <i class="back"></i><i class="edge l"></i><i class="edge r"></i>
+            <span class="front"><img src="assets/kamkam-overview.webp" alt="" loading="lazy" width="660" height="1435"></span>
+          </div>
+          <div class="phone" role="button" data-at="1" data-says="The results">
+            <i class="back"></i><i class="edge l"></i><i class="edge r"></i>
+            <span class="front"><img src="assets/kamkam-results.webp" alt="" loading="lazy" width="660" height="1435"></span>
+          </div>
         </div>
-    </section>
+      </div>
+      <p class="says" aria-live="polite"></p>
+    </figure>
+  </article>
+</section>
 
-    <section class="quick-links">
-        <div class="card">
-            <i class="fas fa-code"></i>
-            <h2>Projects</h2>
-            <p>Explore my technical projects including IoT solutions, AI applications, and full-stack development work.</p>
-            <a href="./projects.html" class="card-link">
-                View Projects
-                <i class="fas fa-arrow-right"></i>
-            </a>
+<section class="built wrap" id="built">
+  <h2 data-rise>Things I built at Imperial</h2>
+  <div class="prose" data-rise>
+    <p>I studied Electronic and Information Engineering, which is four years of finding out how computers work by building them. Below are small working versions of a few of those projects. None of them is a video, so go ahead and break them.</p>
+  </div>
+
+  <article class="project" id="machine" data-rise>
+    <div class="prose">
+      <h3>A compiler and a processor</h3>
+      <p>In second year two of us wrote a C compiler, which came fifth in the year, and a team of us designed a pipelined RISC-V processor, where my job was keeping the pipeline moving.</p>
+      <p>Here they are joined up. The C on the left is compiled into the assembly in the middle, and the assembly runs through the five stages on the right, one clock cycle at a time. Change the code and it recompiles as you type.</p>
+    </div>
+    <figure class="fig machine">
+      <div class="panes">
+        <div class="pane source">
+          <p class="title">main.c</p>
+          <div class="editor">
+            <div class="at" hidden></div>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="C source code" rows="14"></textarea>
+          </div>
+          <p class="error" role="status"></p>
         </div>
-
-        <div class="card">
-            <i class="fas fa-briefcase"></i>
-            <h2>Experience</h2>
-            <p>Discover my professional journey through internships at Nexcom A/S, Phlex, and leadership roles.</p>
-            <a href="./jobs.html" class="card-link">
-                View Experience
-                <i class="fas fa-arrow-right"></i>
-            </a>
+        <div class="pane assembly">
+          <p class="title">What the compiler wrote</p>
+          <ol class="listing"></ol>
         </div>
-
-        <div class="card">
-            <i class="fas fa-user-graduate"></i>
-            <h2>About</h2>
-            <p>Learn about my journey from Egypt to the UK, my passion for technology, and achievements in swimming.</p>
-            <a href="./about" class="card-link">
-                Read More
-                <i class="fas fa-arrow-right"></i>
-            </a>
+        <div class="pane processor">
+          <p class="title">The processor, cycle <span class="cycle">0</span></p>
+          <ol class="stages">
+            <li><span class="stage">Fetch</span><span class="slot"><span class="ins"></span></span></li>
+            <li><span class="stage">Decode</span><span class="slot"><span class="ins"></span></span></li>
+            <li><span class="stage">Execute</span><span class="slot"><span class="ins"></span></span></li>
+            <li><span class="stage">Memory</span><span class="slot"><span class="ins"></span></span></li>
+            <li><span class="stage">Write back</span><span class="slot"><span class="ins"></span></span></li>
+          </ol>
+          <p class="say" role="status"></p>
+          <dl class="registers"></dl>
+          <p class="answer" role="status"></p>
         </div>
-    </section>
+      </div>
+      <div class="controls">
+        <button type="button" id="run">Pause</button>
+        <button type="button" id="step">One cycle</button>
+        <button type="button" id="again">Start again</button>
+        <label class="speed">Speed <input type="range" id="speed" min="0" max="100" value="38" aria-label="Clock speed"></label>
+        <span class="try">Try <button type="button" class="plain" data-program="fibonacci">Fibonacci</button> <button type="button" class="plain" data-program="factorial">a recursive factorial</button> <button type="button" class="plain" data-program="divisor">a common divisor</button> <button type="button" class="plain" data-program="primes">counting primes</button></span>
+      </div>
+      <figcaption>Both are cut-down versions written for this page. The real ones are in C++ and SystemVerilog: <a href="https://github.com/YasserHassan03/C-compiler">the compiler</a> and <a href="https://github.com/YasserHassan03/RISCV-CPU">the processor</a> are on GitHub.</figcaption>
+    </figure>
+  </article>
 
-    <section class="skills">
-        <h2>Technical Expertise</h2>
-        <div class="skills-container">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">C++</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Angular</span>
-            <span class="skill-tag">AWS</span>
-            <span class="skill-tag">Machine Learning</span>
-            <span class="skill-tag">IoT</span>
-            <span class="skill-tag">Matlab</span>
-            <span class="skill-tag">Computer Vision</span>
-            <span class="skill-tag">Block Chain</span>
-            <span class="skill-tag">Web Development</span>
-        </div>
-    </section>
+  <article class="project" id="arm" data-rise>
+    <div class="prose">
+      <h3>A robot arm</h3>
+      <p>The real one moved puzzle blocks, drew shapes and played instruments. This one only draws. Draw something in the box and it will copy you.</p>
+    </div>
+    <figure class="fig arm">
+      <div class="sheet">
+        <canvas role="img" aria-label="A two-jointed robot arm holding a pen"></canvas>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <figcaption>The joint angles are worked out from where the pen needs to be. The original, written in MATLAB, is <a href="https://github.com/J3T21/Robotic_manipulation">on GitHub</a>, and there’s <a href="https://www.youtube.com/watch?v=I83gERjzZAg">a video of it</a>.</figcaption>
+    </figure>
+  </article>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const fadeElements = document.querySelectorAll('.fade-in');
-            
-            setTimeout(() => {
-                fadeElements.forEach((element, index) => {
-                    setTimeout(() => {
-                        element.style.opacity = '1';
-                        element.style.transform = 'translateY(0)';
-                        element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
-                    }, index * 200);
-                });
-            }, 500);
-        });
+  <article class="project" id="synth" data-rise>
+    <div class="prose">
+      <h3>A synthesiser</h3>
+      <p>A synth you could actually play, built from the signal processing up. Play this one with your mouse, or with the keys A to K. It makes sound, so check your volume.</p>
+    </div>
+    <figure class="fig synth">
+      <div class="deck">
+        <canvas class="scope" role="img" aria-label="The shape of the sound wave being played"></canvas>
+        <div class="keys" role="group" aria-label="Keyboard"></div>
+      </div>
+      <div class="controls">
+        <span class="waves" role="radiogroup" aria-label="Wave shape">
+          <label><input type="radio" name="wave" value="sawtooth" checked><span>Sawtooth</span></label>
+          <label><input type="radio" name="wave" value="square"><span>Square</span></label>
+          <label><input type="radio" name="wave" value="triangle"><span>Triangle</span></label>
+          <label><input type="radio" name="wave" value="sine"><span>Sine</span></label>
+        </span>
+        <span class="octave"><button type="button" id="lower" aria-label="Lower octave">−</button><span id="octave">Octave 4</span><button type="button" id="higher" aria-label="Higher octave">+</button></span>
+      </div>
+      <figcaption>The original ran on a microcontroller, in C++. It’s <a href="https://github.com/YasserHassan03/musicsynthesiser">on GitHub</a>, with <a href="https://youtube.com/shorts/hw59ErwE8ts?feature=share">a video</a>.</figcaption>
+    </figure>
+  </article>
 
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    </script>
+  <article class="project" data-rise>
+    <div class="prose">
+      <h3>A rover that balances</h3>
+      <p>It’s the one at the top of the page. The real one stayed upright on two wheels, found its way through a maze and drew the map as it went. I led the team.</p>
+    </div>
+  </article>
+
+  <h3 class="also" data-rise>And the rest</h3>
+  <ul class="rest">
+    <li data-rise>
+      <h4>A stress-tracking wearable</h4>
+      <p>My final-year project. It spots an athlete’s stress building before a competition by reading heart rate, heart rate variability, blood oxygen and blood pressure, and the app suggests videos to bring it down. I designed and built the lot.</p>
+    </li>
+    <li data-rise>
+      <h4>An AI pet for older people</h4>
+      <p>A companion for people who are lonely, made with IBM. I led the project and built both the chatbot and the 3D pet.</p>
+      <p class="links"><a href="https://github.com/MartinNguyen03/IBM-AI-Pet">GitHub</a><a href="https://youtube.com/shorts/rjBK7FnY478?feature=share">Video</a></p>
+    </li>
+    <li data-rise>
+      <h4>iDough</h4>
+      <p>It watches your bread dough rise and emails you when it’s ready for the oven.</p>
+      <p class="links"><a href="https://github.com/YasserHassan03/idough">GitHub</a><a href="https://www.youtube.com/watch?v=DBGVzb12fd0">Video</a></p>
+    </li>
+    <li data-rise>
+      <h4>Bus comfort ranking</h4>
+      <p>An FPGA feels how smooth the ride is, then ranks the driver on a leaderboard.</p>
+      <p class="links"><a href="https://github.com/YasserHassan03/busRankingApp">GitHub</a></p>
+    </li>
+    <li data-rise>
+      <h4>Cricket score predictor</h4>
+      <p>A machine learning model that has a go at calling cricket scores.</p>
+      <p class="links"><a href="https://github.com/YasserHassan03/hawkeye-cricket-predictor">GitHub</a></p>
+    </li>
+    <li data-rise>
+      <h4>HR payments on Ethereum</h4>
+      <p>Smart contracts that pay staff in USDC or ETH, with prices from Chainlink and swaps through Uniswap. Deployed on Optimism.</p>
+      <p class="links"><a href="https://github.com/YasserHassan03/Solidity-Smart-Contract">GitHub</a></p>
+    </li>
+  </ul>
+</section>
+
+<section class="been wrap" id="been">
+  <h2 data-rise>Where I’ve been</h2>
+  <ol class="places">
+    <li data-rise>
+      <h3>Tilt</h3>
+      <p class="role">Product, after leading seller operations</p>
+      <p class="what">Came in to run seller operations. Moved to product in October and took on Scanner.</p>
+      <p class="when">June 2026 to now</p>
+    </li>
+    <li data-rise>
+      <h3>Rondo</h3>
+      <p class="role">Co-founder</p>
+      <p class="what">Two football apps, live on iPhone and Android. I build them from the database up.</p>
+      <p class="when">September 2025 to now</p>
+    </li>
+    <li data-rise>
+      <h3>GameChangers</h3>
+      <p class="role">Sports tech and AI consultant</p>
+      <p class="what">Data pipelines and dashboards for clients across the Middle East and Europe, mostly in football. Built the company’s Fact product from the ground up.</p>
+      <p class="when">August 2025 to May 2026</p>
+    </li>
+    <li data-rise>
+      <h3>Imperial College London</h3>
+      <p class="role">MEng, Electronic and Information Engineering</p>
+      <p class="what">Four years of finding out how computers work by building them: processors, compilers, robots, machine learning.</p>
+      <p class="when">October 2021 to July 2025</p>
+    </li>
+    <li data-rise>
+      <h3>Imperial Swim and Water Polo</h3>
+      <p class="role">Head coach, then vice president</p>
+      <p class="what">More than 100 members, one national final and a Coach of the Year shortlist. Then a year as vice president, finding sponsors and running training trips.</p>
+      <p class="when">October 2023 to August 2025</p>
+    </li>
+    <li data-rise>
+      <h3>Arabic and Egyptian Societies</h3>
+      <p class="role">Vice president and treasurer, and founding president</p>
+      <p class="what">Helped wake up an Arabic Society that had been dormant for years, then started the Egyptian one.</p>
+      <p class="when">July 2023 to August 2025</p>
+    </li>
+    <li data-rise>
+      <h3>Nexcom</h3>
+      <p class="role">Engineering intern</p>
+      <p class="what">Built the dashboard behind their quarterly client meetings, with AI writing the summaries. Went back twice to work on the front end of VIBE.</p>
+      <p class="when">Three spells, 2023 to 2024</p>
+    </li>
+    <li data-rise>
+      <h3>Phlex</h3>
+      <p class="role">Swim tracking engineer</p>
+      <p class="what">Tested a swim tracker as an engineer and as a swimmer, then built the dashboard they showed to new clients.</p>
+      <p class="when">March to July 2024</p>
+    </li>
+  </ol>
+</section>
+
+<section class="contact wrap" id="contact">
+  <h2 data-rise>Get in touch</h2>
+  <p class="lede" data-rise>If it’s about football, trading cards or something that’s broken, I want to hear it.</p>
+  <p class="links" data-rise><a href="mailto:yasserrhassan03@gmail.com">yasserrhassan03@gmail.com</a><a href="https://www.linkedin.com/in/yasser-hassan-">LinkedIn</a><a href="https://github.com/YasserHassan03">GitHub</a></p>
+</section>
+
+</main>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
